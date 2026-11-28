@@ -16,7 +16,7 @@ The [accepted Django baseline decision](07-decisions/0004-django-52-compatibilit
 
 ## Before you start
 
-Use Python 3.11 or newer and a compatible Django 5.0–5.1 project. The runtime currently specifies `django>=5.0,<5.2`; **AAD-docs itself requires Django 5.2+**, so following its file layout does not mean installing `aad_docs` in this release.
+The AGOS-platform development baseline is Python 3.14.x and Django 5.2.x (tested with 3.14.4 and 5.2.19). The reusable package now declares this range. AAD-docs is not a runtime requirement; the host owns documentation rendering.
 
 ## Steps
 

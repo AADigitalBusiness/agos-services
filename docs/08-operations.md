@@ -12,7 +12,7 @@ flowchart LR
 
 ## Before you start
 
-Use a local clone, a Python 3.11/3.12 environment and the host project's configured database. Never commit production secrets.
+Use a local clone, a Python 3.14.x environment with Django 5.2.x and the host project's configured database. Never commit production secrets.
 
 ## Steps
 
