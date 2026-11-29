@@ -28,21 +28,16 @@ dependencies = [
     "gunicorn>=22.0.0",
 ]
 
-[tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "config.settings"
-python_files = ["tests.py", "test_*.py", "*_tests.py"]
-addopts = "-ra -q --asyncio-mode=auto"
-
-[project.optional-dependencies]
-test = ["pytest>=8.0.0", "pytest-django>=4.8.0", "pytest-asyncio>=0.23.0", "respx>=0.21.0"]
-
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["agos_services*"]
-namespaces = true
+include = ["apps*", "config*"]
+exclude = ["services*", "tests*"]
 
-[tool.setuptools.package-data]
-"agos_services.apps.channels" = ["docs/**/*", "docs/*"]
-"agos_services.apps.mcp_server" = ["docs/**/*", "docs/*"]
-"agos_services.apps.shopify_api" = ["docs/**/*", "docs/*"]
-"agos_services.apps.auth" = ["docs/**/*", "docs/*"]
+
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+addopts = "-ra -q --asyncio-mode=auto"
+asyncio_default_fixture_loop_scope = "function"
