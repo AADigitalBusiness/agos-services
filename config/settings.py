@@ -1,6 +1,7 @@
 import os
+import sys
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 from dotenv import load_dotenv
 
 # Build paths inside the project
@@ -67,25 +68,24 @@ WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
 # Database Configuration
-import sys
-DATABASE_URL = os.getenv("DATABASE_URL")
-if "pytest" in sys.modules or "test" in sys.argv:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": ":memory:",
-        }
-    }
-elif DATABASE_URL:
-    url = urlparse(DATABASE_URL)
+ACTIVE_DATABASE_URL = os.getenv("TEST_DATABASE_URL") or os.getenv("DATABASE_URL")
+if ACTIVE_DATABASE_URL:
+    url = urlparse(ACTIVE_DATABASE_URL)
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
             "NAME": url.path.lstrip("/"),
-            "USER": url.username,
-            "PASSWORD": url.password,
+            "USER": unquote(url.username or ""),
+            "PASSWORD": unquote(url.password or ""),
             "HOST": url.hostname,
             "PORT": url.port or 5432,
+        }
+    }
+elif "pytest" in sys.modules or "test" in sys.argv:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": ":memory:",
         }
     }
 else:

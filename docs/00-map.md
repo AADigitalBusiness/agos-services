@@ -35,4 +35,4 @@ flowchart LR
 
 Start with [Getting started](02-getting-started.md).
 
-Development evidence: [G0/G1 compatibility validation](g0-g1-validation.md).
+Development evidence: [G0/G1 compatibility validation](g0-g1-validation.md) and [G0 traceability matrix](g0-traceability-matrix.md).
