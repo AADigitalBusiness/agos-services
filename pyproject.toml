@@ -28,12 +28,21 @@ dependencies = [
     "gunicorn>=22.0.0",
 ]
 
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "pytest-django>=4.8.0",
+    "pytest-asyncio>=0.23.0",
+    "respx>=0.21.0",
+]
+
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["apps*", "config*"]
+include = ["agos_services*", "config*"]
 exclude = ["services*", "tests*"]
 
-
+[tool.setuptools.package-data]
+"*" = ["*.md", "docs/*.md", "docs/**/*.md"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings"
