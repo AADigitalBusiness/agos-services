@@ -1,5 +1,6 @@
 import pytest
 import uuid
+from django.db import IntegrityError, transaction
 from agos_services.apps.channels.models import MCPClient, ToolPermission
 
 @pytest.mark.django_db
@@ -21,9 +22,10 @@ class TestChannelsAndPermissions:
         assert inactive_mcp_client.has_permission_for_tool("shopify.products.list") is False
 
     def test_unique_client_tool_permission(self, active_mcp_client):
-        with pytest.raises(Exception):
-            ToolPermission.objects.create(
-                client=active_mcp_client,
-                tool_name="shopify.products.list",
-                allowed=True,
-            )
+        with pytest.raises(IntegrityError):
+            with transaction.atomic():
+                ToolPermission.objects.create(
+                    client=active_mcp_client,
+                    tool_name="shopify.products.list",
+                    allowed=True,
+                )

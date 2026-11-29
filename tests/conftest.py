@@ -1,7 +1,18 @@
 import pytest
+import pytest_asyncio
 import uuid
+from asgiref.sync import sync_to_async
+from django.db import connections
 from agos_services.apps.channels.models import MCPClient, ToolPermission
 from agos_services.apps.auth.models import ShopifyStoreSession
+
+
+@pytest_asyncio.fixture(autouse=True)
+async def _close_async_worker_db_connections():
+    """Close worker-thread DB connections created by sync_to_async before DB teardown."""
+    yield
+    await sync_to_async(connections.close_all)()
+    connections.close_all()
 
 @pytest.fixture
 def active_mcp_client(db):
