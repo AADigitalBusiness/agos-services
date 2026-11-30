@@ -1,8 +1,8 @@
 import json
 import logging
 from typing import Optional, Dict, Any, List
-from mcp.server.mcpserver import MCPServer
-from mcp.server.mcpserver.context import Context
+from mcp.server.fastmcp import FastMCP as MCPServer
+from mcp.server.fastmcp import Context
 from agos_services.apps.mcp_server.identity import client_from_context
 from agos_services.apps.mcp_server.middleware import PrivilegeGate, PermissionDeniedError, AuthenticationRequiredError
 from django.conf import settings
@@ -16,7 +16,6 @@ def create_mcp_server() -> MCPServer:
     """
     server = MCPServer(
         name="hi-bel-shopify-mcp",
-        version="0.1.0",
         instructions=(
             "hi-bel is a secure e-commerce gateway for Shopify. "
             "All operations require active client authentication and granted tool privileges."

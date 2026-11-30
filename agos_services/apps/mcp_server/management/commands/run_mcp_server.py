@@ -28,4 +28,8 @@ class Command(BaseCommand):
             asyncio.run(mcp_server_instance.run_stdio_async())
         else:
             port = options["port"]
-            asyncio.run(mcp_server_instance.run_sse_async(port=port))
+            import uvicorn
+            from starlette.applications import Starlette
+            from agos_services.apps.mcp_server.transport import get_starlette_routes
+
+            uvicorn.run(Starlette(routes=get_starlette_routes()), host="127.0.0.1", port=port)

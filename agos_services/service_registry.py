@@ -4,7 +4,7 @@ from functools import wraps
 from inspect import iscoroutinefunction, signature
 from importlib import import_module
 from typing import get_type_hints
-from mcp.server.mcpserver.context import Context
+from mcp.server.fastmcp import Context
 from agos_services.apps.mcp_server.identity import client_from_context
 import re
 
