@@ -1,8 +1,8 @@
 # django-agos-services
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Django 5.1](https://img.shields.io/badge/django-5.1-green.svg)](https://www.djangoproject.com/)
-[![MCP 2.x](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](https://www.python.org/downloads/)
+[![Django 5.2](https://img.shields.io/badge/django-5.2-green.svg)](https://www.djangoproject.com/)
+[![MCP 1.x](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 `agos-services` is a **monorepo** of governed internal services for AA Digital Business. The primary production service is **`hi-bel`**, a Model Context Protocol (MCP) integration gateway for Shopify e-commerce. Additional services live under `services/` and share the root Python virtual environment.
@@ -13,7 +13,7 @@
 
 | Path | Service | Description |
 |------|---------|-------------|
-| `config/`, `apps/`, `tests/` | **hi-bel** | Governed Shopify MCP gateway (Django + Starlette SSE) |
+| `config/`, `agos_services/apps/`, `tests/` | **hi-bel** | Governed Shopify MCP gateway (Django + Starlette SSE) |
 | `services/tech-commercial-analyzer/` | **tech-eval** | Commercial potential scoring, DCF engine, and executive dashboard |
 
 Each service owns its tests and documentation. Root `pytest` runs **hi-bel only**; run service tests from that service directory (see [Testing](#testing)).
@@ -44,13 +44,15 @@ flowchart LR
     G --> P["Explicit permission grants"]
     P --> S["Shopify adapter (optional)"]
 ```
+
+```text
 agos-services/
 ├── config/
 │   ├── settings.py            # Django configuration with PostgreSQL/Redis support
 │   ├── urls.py                # Internal admin routes & MCP mounting
 │   ├── asgi.py                # ASGI application combining Django & Starlette SSE
 │   └── wsgi.py
-├── apps/
+├── agos_services/apps/
 │   ├── channels/              # MCP Client provisioning & ToolPermission ORM
 │   ├── mcp_server/            # Model Context Protocol Engine & Handlers
 │   ├── shopify_api/           # Shopify GraphQL Admin API Adapter
