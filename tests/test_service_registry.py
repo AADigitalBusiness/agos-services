@@ -3,7 +3,7 @@ from importlib import import_module
 from types import SimpleNamespace
 
 import pytest
-from mcp.server.mcpserver.context import Context
+from mcp.server.fastmcp import Context
 
 from agos_services.service_registry import ServiceRegistry, discover_services
 from agos_services.apps.mcp_server.middleware import PrivilegeGate
