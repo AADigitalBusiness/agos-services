@@ -1,5 +1,5 @@
 """Explicit example service entrypoint for discovery tests."""
-from mcp.server.mcpserver.context import Context
+from mcp.server.fastmcp import Context
 
 
 async def ping(*, ctx: Context = None):

@@ -55,10 +55,10 @@ async def sse_endpoint(request: Request):
     async with sse_transport.connect_sse(
         request.scope, request.receive, request._send
     ) as (read_stream, write_stream):
-        await mcp_server_instance.run(
+        await mcp_server_instance._mcp_server.run(
             read_stream,
             write_stream,
-            mcp_server_instance.create_initialization_options(),
+            mcp_server_instance._mcp_server.create_initialization_options(),
         )
     return Response()
 

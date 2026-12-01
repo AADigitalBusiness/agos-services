@@ -62,15 +62,15 @@ async def test_shopify_tool_schema_never_exposes_client_token():
     tools = await server.list_tools()
     assert tools
     for tool in tools:
-        schema = tool.input_schema
+        schema = tool.inputSchema
         assert "client_token" not in schema.get("properties", {})
         assert "ctx" not in schema.get("properties", {})
 
 
 @pytest.mark.asyncio
 async def test_discovered_service_schema_uses_sdk_context_injection():
-    from mcp.server.mcpserver import MCPServer
-    from mcp.server.mcpserver.context import Context
+    from mcp.server.fastmcp import FastMCP as MCPServer
+    from mcp.server.fastmcp import Context
     from agos_services.service_registry import ServiceRegistry
 
     async def ping(*, payload: str, ctx: Context = None):
@@ -86,7 +86,7 @@ async def test_discovered_service_schema_uses_sdk_context_injection():
     registry.publish(server)
     tools = await server.list_tools()
     assert len(tools) == 1
-    properties = tools[0].input_schema.get("properties", {})
+    properties = tools[0].inputSchema.get("properties", {})
     assert "payload" in properties
     assert "ctx" not in properties
     assert "client_token" not in properties
